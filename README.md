@@ -32,6 +32,11 @@ php artisan serve
 
 ## Testen met Postman
 
+In de map staat `Sanctum-API.postman_collection.json`. Die kan je importeren in Postman. Na Login wordt de token automatisch opgeslagen.
+
+Of met de hand:
+
+
 1. POST `/api/register` met name, email, password en c_password
 2. POST `/api/login`, kopieer de token uit het antwoord
 3. Zet bij Authorization "Bearer Token" en plak de token

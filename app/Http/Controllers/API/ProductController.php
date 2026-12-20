@@ -43,8 +43,14 @@ class ProductController extends BaseController
         return $this->sendResponse(new ProductResource($product), 'Product retrieved successfully.');
     }
 
-    public function update(Request $request, Product $product)
+    public function update(Request $request, $id)
     {
+        $product = Product::find($id);
+
+        if (is_null($product)) {
+            return $this->sendError('Product not found.');
+        }
+
         $validator = Validator::make($request->all(), [
             'name' => 'required',
             'detail' => 'required',
@@ -61,8 +67,14 @@ class ProductController extends BaseController
         return $this->sendResponse(new ProductResource($product), 'Product updated successfully.');
     }
 
-    public function destroy(Product $product)
+    public function destroy($id)
     {
+        $product = Product::find($id);
+
+        if (is_null($product)) {
+            return $this->sendError('Product not found.');
+        }
+
         $product->delete();
 
         return $this->sendResponse([], 'Product deleted successfully.');
